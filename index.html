@@ -517,6 +517,17 @@
       letter-spacing: 0.01em;
     }
 
+    .race-entry-legs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
     .race-entry-time {
       font-family: var(--font-display);
       font-size: 22px;
@@ -528,22 +539,22 @@
       font-feature-settings: "tnum" 1;
     }
 
-    /* ── RACE TYPES ── */
-    .race-types {
+    /* ── SPORTS ── */
+    .sports {
       padding: 72px 0;
     }
 
-    .race-types-hd {
+    .sports-hd {
       margin-bottom: 52px;
     }
 
-    .terrain-list {
+    .sport-list {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
 
-    .terrain-row {
+    .sport-row {
       display: grid;
       grid-template-columns: 80px 1fr 1.2fr;
       align-items: center;
@@ -552,9 +563,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .terrain-row:last-child { border-bottom: none; }
+    .sport-row:last-child { border-bottom: none; }
 
-    .terrain-num {
+    .sport-num {
       font-family: var(--font-display);
       font-size: 52px;
       font-weight: 400;
@@ -562,7 +573,7 @@
       line-height: 1;
     }
 
-    .terrain-name {
+    .sport-name {
       font-family: var(--font-display);
       font-size: 38px;
       font-weight: 400;
@@ -571,7 +582,7 @@
       line-height: 1;
     }
 
-    .terrain-desc {
+    .sport-desc {
       font-size: 14px;
       color: var(--text-2);
       line-height: 1.62;
@@ -1193,8 +1204,8 @@
 
       .feature-strip { grid-template-columns: repeat(2, 1fr); gap: 32px 32px; }
 
-      .terrain-row { grid-template-columns: 56px 1fr; }
-      .terrain-desc { grid-column: 2; }
+      .sport-row { grid-template-columns: 56px 1fr; }
+      .sport-desc { grid-column: 2; }
 
       .sync-card { grid-template-columns: 1fr; padding: 48px; gap: 40px; }
       .device-stack { display: none; }
@@ -1208,7 +1219,7 @@
         grid-template-columns: 1fr;
         margin-top: 56px;
       }
-      .features, .race-types, .sync-wrap, .cta-wrap { padding: 72px 0; }
+      .features, .sports, .sync-wrap, .cta-wrap { padding: 72px 0; }
 
       .bento { grid-template-columns: 1fr; }
       .bc-history, .bc-planning, .bc-stats {
@@ -1217,13 +1228,13 @@
       }
       .feature-strip { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
 
-      .terrain-row {
+      .sport-row {
         grid-template-columns: 1fr;
         gap: 14px;
         padding: 28px 24px;
       }
-      .terrain-num { display: none; }
-      .terrain-desc { grid-column: auto; }
+      .sport-num { display: none; }
+      .sport-desc { grid-column: auto; }
 
       .sync-card { padding: 40px 28px; }
       .cta-box   { padding: 48px 24px; }
@@ -1308,7 +1319,7 @@
           <ul class="nav-links">
             <li><a href="#screenshots">Screenshots</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#race-types">Race Types</a></li>
+            <li><a href="#sports">Sports</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
           <a href="https://apps.apple.com/us/app/racely/id6761856973" target="_blank" rel="noopener" class="nav-cta">
@@ -1335,7 +1346,7 @@
   <div class="mobile-nav" id="mobileNav">
     <a href="#screenshots" class="mobile-nav-link" onclick="closeMobileNav()">Screenshots</a>
     <a href="#features" class="mobile-nav-link" onclick="closeMobileNav()">Features</a>
-    <a href="#race-types" class="mobile-nav-link" onclick="closeMobileNav()">Race Types</a>
+    <a href="#sports" class="mobile-nav-link" onclick="closeMobileNav()">Sports</a>
     <a href="#faq" class="mobile-nav-link" onclick="closeMobileNav()">FAQ</a>
     <a href="https://apps.apple.com/us/app/racely/id6761856973" target="_blank" rel="noopener" class="btn btn-primary mobile-nav-cta">Download on the App Store</a>
   </div>
@@ -1437,14 +1448,7 @@
         <button class="screenshots-arrow" id="screenshotPrev" aria-label="Previous screenshot">
           <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg>
         </button>
-        <div class="screenshots-dots">
-          <button class="screenshots-dot" aria-label="Screenshot 1"></button>
-          <button class="screenshots-dot" aria-label="Screenshot 2"></button>
-          <button class="screenshots-dot" aria-label="Screenshot 3"></button>
-          <button class="screenshots-dot" aria-label="Screenshot 4"></button>
-          <button class="screenshots-dot" aria-label="Screenshot 5"></button>
-          <button class="screenshots-dot" aria-label="Screenshot 6"></button>
-        </div>
+        <div class="screenshots-dots"></div>
         <button class="screenshots-arrow" id="screenshotNext" aria-label="Next screenshot">
           <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg>
         </button>
@@ -1465,7 +1469,7 @@
         <!-- Race History — large (2 col × 2 row) -->
         <div class="bc bc-history reveal">
           <h3 class="bc-name">Race History</h3>
-          <p class="bc-desc">Log every finish with times, positions, and personal notes. Your complete race story, always at hand.</p>
+          <p class="bc-desc">Log every finish with times, positions, splits and notes. Your complete race story, always at hand.</p>
           <div class="race-mock">
             <div class="race-entry">
               <div>
@@ -1473,6 +1477,14 @@
                 <div class="race-entry-meta">Road · 42.2 km</div>
               </div>
               <div class="race-entry-time">3:28:27</div>
+            </div>
+            <div class="race-entry">
+              <div>
+                <div class="race-entry-name">Barcelona Triathlon</div>
+                <div class="race-entry-meta">Olympic · 51.5&nbsp;km</div>
+                <div class="race-entry-legs"><span>Swim 28:40</span><span>Bike 1:12:05</span><span>Run 44:30</span></div>
+              </div>
+              <div class="race-entry-time">2:28:40</div>
             </div>
             <div class="race-entry">
               <div>
@@ -1505,7 +1517,7 @@
         <!-- Statistics -->
         <div class="bc bc-stats reveal">
           <h3 class="bc-name">Statistics</h3>
-          <p class="bc-desc">See your progress in a pace trend, plus your races broken down by distance and by type.</p>
+          <p class="bc-desc">See your pace trend and your races by distance, with totals and records for each sport.</p>
           <div class="stats-mock">
             <div class="stat-mock-item">
               <div class="stat-mock-num">24</div>
@@ -1523,8 +1535,8 @@
 
       <ul class="feature-strip reveal">
         <li>
-          <h3 class="fs-name">Run, Swim, Bike, Tri</h3>
-          <p class="fs-desc">From 5K sprints to full-distance triathlons, with splits for every leg and the right pace for each sport.</p>
+          <h3 class="fs-name">Records by Sport</h3>
+          <p class="fs-desc">Personal records for every distance, kept per sport, so a triathlon never moves your running PRs.</p>
         </li>
         <li>
           <h3 class="fs-name">Runner Profile</h3>
@@ -1546,38 +1558,46 @@
     </div>
   </section>
 
-  <!-- ── RACE TYPES ── -->
-  <section id="race-types" class="race-types">
+  <!-- ── SPORTS ── -->
+  <section id="sports" class="sports">
     <div class="container">
 
-      <div class="race-types-hd reveal">
-        <h2 class="section-h">Whatever terrain you race on</h2>
+      <div class="sports-hd reveal">
+        <h2 class="section-h">Every sport you race</h2>
       </div>
 
-      <div class="terrain-list reveal">
+      <div class="sport-list reveal">
 
-        <div class="terrain-row terrain-road">
-          <div class="terrain-num">01</div>
-          <div class="terrain-id">
-            <div class="terrain-name">Road</div>
+        <div class="sport-row">
+          <div class="sport-num">01</div>
+          <div class="sport-id">
+            <div class="sport-name">Run</div>
           </div>
-          <p class="terrain-desc">City races, 5Ks, half marathons, and marathons on paved streets</p>
+          <p class="sport-desc">Road, trail and track, from 5K to marathon and ultra, plus backyard ultras logged loop by loop.</p>
         </div>
 
-        <div class="terrain-row terrain-trail">
-          <div class="terrain-num">02</div>
-          <div class="terrain-id">
-            <div class="terrain-name">Trail</div>
+        <div class="sport-row">
+          <div class="sport-num">02</div>
+          <div class="sport-id">
+            <div class="sport-name">Swim</div>
           </div>
-          <p class="terrain-desc">Off-road adventures through mountains, forests, and wild terrain</p>
+          <p class="sport-desc">From 1&nbsp;km to 10&nbsp;km, or any distance you swam, with your pace per 100&nbsp;m or 100&nbsp;yd.</p>
         </div>
 
-        <div class="terrain-row terrain-track">
-          <div class="terrain-num">03</div>
-          <div class="terrain-id">
-            <div class="terrain-name">Track</div>
+        <div class="sport-row">
+          <div class="sport-num">03</div>
+          <div class="sport-id">
+            <div class="sport-name">Bike</div>
           </div>
-          <p class="terrain-desc">Speed work and competitive events on the oval</p>
+          <p class="sport-desc">Time trials and long rides, from 20&nbsp;km to 200&nbsp;km or any distance, with your average speed.</p>
+        </div>
+
+        <div class="sport-row">
+          <div class="sport-num">04</div>
+          <div class="sport-id">
+            <div class="sport-name">Triathlon</div>
+          </div>
+          <p class="sport-desc">Super&nbsp;Sprint to Full distance, with a split for the swim, T1, bike, T2 and run.</p>
         </div>
 
       </div>
@@ -1612,8 +1632,8 @@
           </div>
           <div class="dev-card dev-card-2">
             <div class="dev-label">New iPhone · Restored</div>
-            <div class="dev-race">NYC Half</div>
-            <div class="dev-time">1:28:23</div>
+            <div class="dev-race">Barcelona Tri</div>
+            <div class="dev-time">2:28:40</div>
           </div>
           <div class="dev-card dev-card-3">
             <div class="dev-label">Reinstalled · Ready</div>
@@ -1660,7 +1680,23 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Does Racely track my runs with GPS?
+            Can I log triathlons, swims and rides?
+            <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. Pick the sport when you add a race. A triathlon keeps a time for every leg (swim, T1, bike, T2 and run) and fills in your finish time from them. Every sport gets its own pace and records, and your running stats stay separate.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What sports and distances does Racely support?
+            <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
+          </button>
+          <div class="faq-answer"><div class="faq-answer-inner">Runs: 5K, 10K, Half Marathon, Marathon and Ultra, plus backyard ultras, on road, trail or track. Swims from 1&nbsp;km to 10&nbsp;km, rides from 20&nbsp;km to 200&nbsp;km, and triathlons from Super&nbsp;Sprint to Full. A custom distance covers anything else.</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Does Racely track my races with GPS?
             <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
           </button>
           <div class="faq-answer"><div class="faq-answer-inner">No. Racely is a race log, not a GPS tracker. You enter your finish time after the race (or import it from Strava). Think of it as your personal race record book, not a training app.</div></div>
@@ -1676,18 +1712,10 @@
 
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What distances and race types does Racely support?
-            <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner">5K, 10K, Half Marathon, Marathon, and Ultra out of the box, plus a Custom distance for anything else. Road, Trail, and Track race types are all supported.</div></div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
             Does Racely have widgets?
             <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
           </button>
-          <div class="faq-answer"><div class="faq-answer-inner">Yes. Two widgets, each in two sizes: Personal Bests (your top performances at a glance) and Upcoming Race (countdown to your next start line).</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. Two widgets, each in two sizes: Personal Bests (your fastest running times at a glance) and Upcoming Race (countdown to your next start line, whatever the sport).</div></div>
         </div>
 
         <div class="faq-item">
@@ -1696,14 +1724,6 @@
             <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
           </button>
           <div class="faq-answer"><div class="faq-answer-inner">Automatically, with nothing to set up. Sign into your Apple ID and your data syncs silently in the background. The app works fully without iCloud too; data just stays on-device.</div></div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            Can I log triathlons, swims and rides?
-            <span class="faq-chevron"><svg viewBox="0 0 10 6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4" stroke-width="1.5"/></svg></span>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner">Yes. Pick the sport when you add a race. A triathlon keeps every leg (swim, T1, bike, T2 and run) from Super Sprint to Full distance, and every sport gets its own pace and records. Your running stats stay separate.</div></div>
         </div>
 
         <div class="faq-item">
@@ -1849,7 +1869,15 @@
     // ── Screenshot carousel ──
     const screenshotScroll = document.querySelector('.screenshots-scroll');
     const screenshotFrames = document.querySelectorAll('.phone-frame');
-    const screenshotDots   = document.querySelectorAll('.screenshots-dot');
+    // One dot per slide, so adding a screenshot can't leave one without a dot.
+    const dotsBox = document.querySelector('.screenshots-dots');
+    screenshotFrames.forEach((frame, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'screenshots-dot';
+      dot.setAttribute('aria-label', `Screenshot ${i + 1}: ${frame.querySelector('.phone-label').textContent}`);
+      dotsBox.appendChild(dot);
+    });
+    const screenshotDots = dotsBox.querySelectorAll('.screenshots-dot');
     const prevBtn = document.getElementById('screenshotPrev');
     const nextBtn = document.getElementById('screenshotNext');
     let currentIdx = 0;
