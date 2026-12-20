@@ -24,6 +24,8 @@
             --text-dark: #f5f5f7;
             --text-secondary-light: #6e6e73;
             --text-secondary-dark: #98989d;
+            /* Blue for text links, from index.html: 5.4:1 on the light page, 5.0:1 on the footer. */
+            --blue-text: #1B65D6;
         }
 
         body {
@@ -35,6 +37,7 @@
         }
 
         body.dark-mode {
+            --blue-text: #73A6FA;  /* 8.6:1 on the dark page, 6.9:1 on the footer */
             background: var(--bg-dark);
             color: var(--text-dark);
         }
@@ -177,6 +180,10 @@
             color: var(--text-secondary-dark);
         }
 
+        .privacy-item a {
+            color: var(--blue-text);
+        }
+
         .privacy-item li {
             font-size: 16px;
             line-height: 1.8;
@@ -214,7 +221,7 @@
         }
 
         footer a {
-            color: var(--primary-color);
+            color: var(--blue-text);
             text-decoration: none;
         }
 
