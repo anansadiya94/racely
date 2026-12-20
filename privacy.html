@@ -24,6 +24,8 @@
             --text-dark: #f5f5f7;
             --text-secondary-light: #6e6e73;
             --text-secondary-dark: #98989d;
+            /* Blue for text links, from index.html: 5.4:1 on the light page, 5.0:1 on the footer. */
+            --blue-text: #1B65D6;
         }
 
         body {
@@ -35,6 +37,7 @@
         }
 
         body.dark-mode {
+            --blue-text: #73A6FA;  /* 8.6:1 on the dark page, 6.9:1 on the footer */
             background: var(--bg-dark);
             color: var(--text-dark);
         }
@@ -177,6 +180,10 @@
             color: var(--text-secondary-dark);
         }
 
+        .privacy-item a {
+            color: var(--blue-text);
+        }
+
         .privacy-item li {
             font-size: 16px;
             line-height: 1.8;
@@ -214,7 +221,7 @@
         }
 
         footer a {
-            color: var(--primary-color);
+            color: var(--blue-text);
             text-decoration: none;
         }
 
@@ -256,22 +263,23 @@
 
             <div class="privacy-item">
                 <h2>Your Privacy Matters</h2>
-                <p>Racely is designed with your privacy in mind. All your data stays on your device, and we never collect, share, or sell your personal information.</p>
+                <p>Racely is designed with your privacy in mind. Your races and profile stay on your device and in your own iCloud account, and we never receive them. We never share or sell your personal information. The app sends anonymous usage data and crash reports, described under Analytics below, and you can turn them off.</p>
             </div>
 
             <div class="privacy-item">
                 <h2>What We Store</h2>
                 <p>The app stores the following information locally on your device:</p>
                 <ul>
-                    <li>Your profile information (name, age, preferred distances)</li>
-                    <li>Your race data (past and upcoming races including dates, times, distances, and notes)</li>
+                    <li>Your profile information (name, birth date, sports and favorite distances)</li>
+                    <li>Your race data (past and upcoming runs, swims, rides and triathlons, including dates, times, distances, places and notes)</li>
+                    <li>If you connect Strava, the sign-in for your Strava account, kept in your device's Keychain</li>
                     <li>App preferences and settings</li>
                 </ul>
             </div>
 
             <div class="privacy-item">
                 <h2>How We Store It</h2>
-                <p>Your races and profile are stored on your device and synced through your own iCloud account (iCloud key-value storage), so they follow you to your other Apple devices. If iCloud is off, your data stays on your device only. Your race data is never sent to our servers, and we have no access to it.</p>
+                <p>Your races and profile are stored on your device and synced through your own private iCloud account, so they follow you to your other Apple devices. If iCloud is off, your data stays on your device only. Your race data is never sent to our servers, and we have no access to it.</p>
             </div>
 
             <div class="privacy-item">
@@ -294,7 +302,7 @@
                     <li>You can view, edit, or delete your profile information at any time within the app</li>
                     <li>You can add, edit, or delete any race entries at any time</li>
                     <li>Deleting the app will permanently remove all your data from your device</li>
-                    <li>There are no backups of your data on our servers because we don't have any servers</li>
+                    <li>Your races and profile are never stored on our servers: they live on your device and in your iCloud account</li>
                 </ul>
             </div>
 
@@ -304,14 +312,20 @@
             </div>
 
             <div class="privacy-item">
+                <h2>Strava</h2>
+                <p>Connecting Strava is optional. If you connect it, Racely reads your Strava activities (name, sport, date, distance, time and start location) to find your races and import them. This happens directly between your device and Strava; nothing passes through us.</p>
+                <p>The Strava connection is kept on each device and is not synced to iCloud. Disconnecting Strava in the app removes the sign-in from your device and revokes Racely's access on Strava. You can also revoke it at any time in your Strava settings. Races you already imported stay in Racely until you delete them.</p>
+            </div>
+
+            <div class="privacy-item">
                 <h2>Children's Privacy</h2>
-                <p>Racely does not knowingly collect any personal information from children. The app is designed for general audiences and does not require age verification. All data stays on the device and is never transmitted to us.</p>
+                <p>Racely does not knowingly collect any personal information from children. The app is designed for general audiences and does not require age verification. Races and profile information stay on the device and in the user's iCloud account and are never sent to us. Anonymous usage data and crash reports are described under Analytics.</p>
             </div>
 
             <div class="privacy-item">
                 <h2>Changes to This Policy</h2>
                 <p>We may update this privacy policy from time to time to reflect changes in the app or legal requirements. If we make material changes, we will notify you through the app or update the effective date above. Your continued use of the app after any changes constitutes acceptance of the updated policy.</p>
-                <p class="last-updated">Last updated: April 1, 2026</p>
+                <p class="last-updated">Last updated: December 20, 2026</p>
             </div>
 
             <div class="privacy-item">
@@ -319,13 +333,13 @@
                 <p>If you have any questions, concerns, or requests regarding this privacy policy or your data, please contact us:</p>
                 <ul>
                     <li>Through the App Store support page</li>
-                    <li>By visiting our website at <a href="https://anansadiya94.github.io/racetracker-landingpage">https://anansadiya94.github.io/racetracker-landingpage</a></li>
+                    <li>By visiting our website at <a href="https://racely.dev">racely.dev</a></li>
                 </ul>
             </div>
 
             <div class="privacy-item">
                 <h2>Your Rights</h2>
-                <p>Since all your data is stored locally on your device and we don't collect any information, you automatically have complete control over your data. You can access, modify, or delete your data at any time directly within the app.</p>
+                <p>Your races and profile are stored on your device and in your own iCloud account, and we never receive them, so you have complete control over them. You can access, modify, or delete them at any time directly within the app. Analytics data is anonymous and not linked to your identity, and you can turn it off at any time in the app's Settings.</p>
             </div>
         </div>
     </main>
