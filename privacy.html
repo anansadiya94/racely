@@ -276,15 +276,17 @@
 
             <div class="privacy-item">
                 <h2>Analytics</h2>
-                <p>Racely uses Aptabase, a privacy-focused analytics service, to collect anonymous usage data. This helps us understand how the app is used and improve the experience. Aptabase does not collect personal information.</p>
+                <p>Racely uses two analytics services, Aptabase and Mixpanel, to collect anonymous usage data. This helps us understand how the app is used and improve the experience. Neither service receives your name, your races or anything you type.</p>
                 <p>The data collected includes:</p>
                 <ul>
-                    <li>Anonymous app events (e.g. screens visited, features used)</li>
-                    <li>A randomly generated anonymous user ID (not linked to your identity)</li>
-                    <li>Basic device information (e.g. iOS version, device type)</li>
+                    <li>Anonymous app events with fixed values only (e.g. screens visited, features used). Never race names, places, notes, times or search text.</li>
+                    <li>A randomly generated anonymous user ID (not linked to your identity or your Apple account)</li>
+                    <li>A daily summary of what the app is set up with (race counts in ranges such as "5-9", sports logged, units, whether reminders or Strava are on, installed widgets). Mixpanel keeps this summary on the anonymous user.</li>
+                    <li>Basic device information (iOS version, device model, app version)</li>
                 </ul>
+                <p>Mixpanel stores this data in the European Union. Racely turns off Mixpanel's location from IP address, its automatic event collection and its collection of mobile carrier details. Mixpanel processes the data on Racely's behalf under its Data Processing Agreement.</p>
                 <p>Racely also uses Firebase Crashlytics to receive crash reports (a stack trace, device model, iOS version and a random installation ID). Crash reports contain no race or profile data.</p>
-                <p>You can opt out of analytics and crash reporting at any time by turning off Share Analytics in the app's Settings. If you use Delete All Data within the app, your anonymous ID is reset. We do not use cookies, advertising networks, or any tracking technologies beyond what is described above.</p>
+                <p>You can opt out of analytics and crash reporting at any time by turning off Share Analytics in the app's Settings. Turning it off also deletes your anonymous Mixpanel profile. If you use Delete All Data within the app, your anonymous ID is reset and your Mixpanel profile is deleted. We do not use cookies, advertising networks, or any tracking technologies beyond what is described above.</p>
             </div>
 
             <div class="privacy-item">
@@ -311,7 +313,7 @@
             <div class="privacy-item">
                 <h2>Changes to This Policy</h2>
                 <p>We may update this privacy policy from time to time to reflect changes in the app or legal requirements. If we make material changes, we will notify you through the app or update the effective date above. Your continued use of the app after any changes constitutes acceptance of the updated policy.</p>
-                <p class="last-updated">Last updated: April 1, 2026</p>
+                <p class="last-updated">Last updated: December 20, 2026</p>
             </div>
 
             <div class="privacy-item">
